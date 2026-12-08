@@ -198,6 +198,20 @@
                 app:cornerRadius="14dp"
                 app:strokeColor="#CCCCCC" />
 
+            <!-- Botón Biométrico / Huella Dactilar -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBiometricLogin"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:text="👆 Ingresar con Biometría / Huella"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                app:cornerRadius="14dp"
+                app:strokeColor="#CCCCCC" />
+
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
