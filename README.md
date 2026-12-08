@@ -11,20 +11,20 @@
 
 **FastEat** es una solución móvil desarrollada en Android Studio (Java) orientada a optimizar el servicio en las cafeterías del campus mediante pedidos anticipados digitales. El sistema implementa una separación estricta y segura de tres roles de usuario con base en bases de datos distribuidas en **Firebase Cloud Firestore**:
 
-1. **👨‍🎓 Estudiante / Cliente:**
+1. **Estudiante / Cliente:**
    - Explora el menú dinámico filtrado por categorías (*Platillos, Bebidas, Snacks*).
    - Añade fotografías de platillos mediante la **Cámara** o la **Galería**.
    - Añade comentarios y notas personalizadas a sus alimentos (ej. *"Sin cebolla, salsa verde aparte"*).
    - Valida su proximidad GPS al campus (**Geofencing < 3 km** mediante GPS nativo).
    - Visualiza la ubicación de la cafetería seleccionada en un **Mapa Interactivo** y traza la ruta peatonal con **Google Maps**.
    - Administra su carrito de compras, realiza comandas y chatear en tiempo real con la cafetería.
-2. **🍳 Personal de Cafetería (Dividido en 2 Tiendas Independientes):**
+2. **Personal de Cafetería (Dividido en 2 Tiendas Independientes):**
    - **Tienda 1 (Campus Centro)** y **Tienda 2 (Campus Norte)** operan con aislamiento total de inventario y comandas (cada personal solo visualiza los platillos y pedidos correspondientes a su tienda).
    - Agrega nuevos platillos especificando nombre, precio ($ MXN), categoría, ingredientes y fotografía (*Cámara / Galería*).
    - Actualiza la disponibilidad de los alimentos (*Disponible / Agotado*) y elimina productos del menú.
    - Recibe comandas en tiempo real, lee notas de los alumnos y actualiza el estatus de preparación (*Recibido -> En Preparación -> Listo para Retirar -> Entregado / Cancelado*).
    - Envía notificaciones push prioritarias (**Firebase Cloud Messaging / FCM**) cuando un pedido está listo para recoger y atiende el **Chat en vivo** con los alumnos.
-3. **👑 Administrador General:**
+3. **Administrador General:**
    - Cuenta con un **Panel de Administración de Usuarios** completo.
    - Crea nuevos usuarios (*Estudiantes, Personal de Tienda 1, Personal de Tienda 2, Administradores*).
    - Modifica o cambia credenciales y contraseñas de cualquier usuario.
@@ -85,13 +85,13 @@ El proyecto cuenta con pruebas unitarias y de instrumentación configuradas:
 
 Para facilitar la auditoría y revisión rápida por el docente, el sistema cuenta con cuentas preconfiguradas en la base de datos de Firebase:
 
-* **👑 Administrador General:**
+* **Administrador General:**
   * **Usuario:** `admin` | **Contraseña:** `admin123`
-* **🍳 Personal Tienda 1 (Campus Centro):**
+* **Personal Tienda 1 (Campus Centro):**
   * **Usuario:** `cafeteria1` | **Contraseña:** `1234`
-* **🍳 Personal Tienda 2 (Campus Norte):**
+* **Personal Tienda 2 (Campus Norte):**
   * **Usuario:** `cafeteria2` | **Contraseña:** `1234`
-* **👨‍🎓 Estudiante / Alumno:**
+* **Estudiante / Alumno:**
   * **Usuario:** `estudiante` | **Contraseña:** `1234` (Carrera: *Ing. Sistemas Computacionales*)
 
 ---
