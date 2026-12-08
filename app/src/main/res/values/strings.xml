@@ -1,0 +1,21 @@
+<resources>
+    <!-- EDITAR AQUÍ: Nombre de la Aplicación -->
+    <string name="app_name">Cafeteria ITQ</string>
+    <string name="slogan">Pedidos anticipados sin filas</string>
+
+    <!-- Roles -->
+    <string name="tab_estudiante">Estudiante / Menú</string>
+    <string name="tab_cocina">Personal de Cafetería</string>
+
+    <!-- Categorías -->
+    <string name="cat_todos">Todos</string>
+    <string name="cat_platillos">Platillos</string>
+    <string name="cat_bebidas">Bebidas</string>
+    <string name="cat_snacks">Snacks</string>
+
+    <!-- Estatus de Ordenes -->
+    <string name="status_recibido">Recibido</string>
+    <string name="status_preparando">En Preparación</string>
+    <string name="status_listo">Listo para Entregar</string>
+    <string name="status_entregado">Entregado</string>
+</resources>

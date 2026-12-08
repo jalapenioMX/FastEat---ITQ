@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Pryecto_final" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- EDITAR AQUÍ: Personalización del tema de la aplicación -->
+        <item name="colorPrimary">@color/primary_brand</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorSecondary">@color/accent_color</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+    </style>
+
+    <style name="Theme.Pryecto_final" parent="Base.Theme.Pryecto_final" />
+</resources>

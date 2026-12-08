@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ================================================================= -->
+    <!-- EDITAR AQUÍ: Colores principales de marca FastEat -->
+    <!-- ================================================================= -->
+    <color name="primary_brand">#E65100</color> <!-- Naranja primario de la cafetería -->
+    <color name="primary_dark">#BF360C</color>  <!-- Naranja oscuro para barra de estado -->
+    <color name="accent_color">#FF9800</color>  <!-- Color de acento (Botones/Destacados) -->
+
+    <!-- Colores neutros y de fondo -->
+    <color name="bg_light">#F5F5F7</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+
+    <!-- Colores de Estatus de Pedido -->
+    <color name="status_recibido_bg">#FFF3E0</color>
+    <color name="status_recibido_text">#E65100</color>
+    <color name="status_preparando_bg">#E3F2FD</color>
+    <color name="status_preparando_text">#1976D2</color>
+    <color name="status_listo_bg">#E8F5E9</color>
+    <color name="status_listo_text">#2E7D32</color>
+    <color name="status_entregado_bg">#EEEEEE</color>
+    <color name="status_entregado_text">#616161</color>
+
+    <!-- Colores base -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
