@@ -100,3 +100,5 @@ Para facilitar la auditoría y revisión rápida por el docente, el sistema cuen
 
 El ejecutable compilado se encuentra disponible en la ruta:
 - `/apk/app-debug.apk` (Lista para instalar y probar en emulador o dispositivo Android).
+
+- **Este repositorio es solo un proyecto escolar no esta vinculado a ninguna cuenta en particular ni se puede utilizar para robo de informacion**
