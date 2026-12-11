@@ -4,7 +4,6 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
@@ -21,17 +20,18 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
-import com.ejemplo.pryecto_final.R;
 import com.ejemplo.pryecto_final.databinding.DialogAddMenuItemBinding;
 import com.ejemplo.pryecto_final.model.MenuItem;
+import com.ejemplo.pryecto_final.model.User;
 import com.ejemplo.pryecto_final.repository.FastEatRepository;
+import com.ejemplo.pryecto_final.util.AuthManager;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Diálogo para Agregar Alimentos con opciones de Fotografía (Cámara o Galería)
+ * Diálogo seguro con validación estricta de rol para Agregar Alimentos
  */
 public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
 
@@ -61,6 +61,14 @@ public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // Validación estricta de seguridad: Si no es personal o admin, rechazar acceso
+        User currentUser = AuthManager.getCurrentUser(requireContext());
+        if (currentUser == null || !currentUser.isPersonal()) {
+            Toast.makeText(requireContext(), "Acceso denegado: Los alumnos no pueden agregar platillos.", Toast.LENGTH_LONG).show();
+            dismiss();
+            return;
+        }
+
         setupCategorySpinner();
         setupImageLaunchers();
 
@@ -70,7 +78,6 @@ public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
     }
 
     private void setupImageLaunchers() {
-        // Lanzador de Cámara
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -81,7 +88,6 @@ public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
                             binding.imgFotoPreview.setImageBitmap(imageBitmap);
                             binding.llPlaceholderFoto.setVisibility(View.GONE);
 
-                            // Guardar imagen en almacenamiento para obtener Uri persistente
                             String savedPath = MediaStore.Images.Media.insertImage(
                                     requireContext().getContentResolver(),
                                     imageBitmap,
@@ -96,7 +102,6 @@ public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
                 }
         );
 
-        // Lanzador de Galería
         galleryLauncher = registerForActivityResult(
                 new ActivityResultContracts.GetContent(),
                 uri -> {
@@ -136,6 +141,13 @@ public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
     }
 
     private void saveMenuItem() {
+        User currentUser = AuthManager.getCurrentUser(requireContext());
+        if (currentUser == null || !currentUser.isPersonal()) {
+            Toast.makeText(requireContext(), "Acceso denegado.", Toast.LENGTH_SHORT).show();
+            dismiss();
+            return;
+        }
+
         String nombre = binding.etNombre.getText() != null ? binding.etNombre.getText().toString().trim() : "";
         String descripcion = binding.etDescripcion.getText() != null ? binding.etDescripcion.getText().toString().trim() : "";
         String precioStr = binding.etPrecio.getText() != null ? binding.etPrecio.getText().toString().trim() : "";
@@ -168,8 +180,7 @@ public class AddEditMenuItemDialog extends BottomSheetDialogFragment {
             }
         }
 
-        com.ejemplo.pryecto_final.model.User user = com.ejemplo.pryecto_final.util.AuthManager.getCurrentUser(requireContext());
-        String tiendaId = (user != null) ? user.getTiendaId() : "tienda_1";
+        String tiendaId = currentUser.getTiendaId();
 
         MenuItem newItem = new MenuItem(
                 "",

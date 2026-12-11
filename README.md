@@ -44,7 +44,25 @@
 
 ---
 
-## 3. Instrucciones de Compilación y Ejecución
+## 3. Demostración Visual (Capturas de Pantalla)
+
+A continuación se muestran las capturas del funcionamiento de la aplicación en las distintas vistas:
+
+| Vista Principal / Login | Menú Dinámico | Mapa GPS & Proximidad |
+| :---: | :---: | :---: |
+| ![Pantalla 1](images/img1.png) | ![Pantalla 2](images/img2.png) | ![Pantalla 3](images/img3.png) |
+
+| Carrito & Notas | Comandas de Cocina | Panel Admin Usuarios |
+| :---: | :---: | :---: |
+| ![Pantalla 4](images/img4.png) | ![Pantalla 5](images/img5.png) | ![Pantalla 6](images/img6.png) |
+
+| Chat en Vivo | Cámara / Galería | Vista General |
+| :---: | :---: | :---: |
+| ![Pantalla 7](images/img7.png) | ![Pantalla 8](images/img8.png) | ![Pantalla 9](images/img9.png) |
+
+---
+
+## 4. Instrucciones de Compilación y Ejecución
 
 ### Prerrequisitos:
 - **Android Studio** (Koala / Jellyfish o superior).
@@ -64,7 +82,7 @@
 
 ---
 
-## 4. Ejecución de Pruebas
+## 5. Ejecución de Pruebas
 
 El proyecto cuenta con pruebas unitarias y de instrumentación configuradas:
 
@@ -81,7 +99,7 @@ El proyecto cuenta con pruebas unitarias y de instrumentación configuradas:
 
 ---
 
-## 5. Cuentas de Prueba (Demo Accounts)
+## 6. Cuentas de Prueba (Demo Accounts)
 
 Para facilitar la auditoría y revisión rápida por el docente, el sistema cuenta con cuentas preconfiguradas en la base de datos de Firebase:
 
@@ -96,9 +114,10 @@ Para facilitar la auditoría y revisión rápida por el docente, el sistema cuen
 
 ---
 
-## 6. Directorio APK
+## 7. Directorio APK
 
 El ejecutable compilado se encuentra disponible en la ruta:
 - `/apk/app-debug.apk` (Lista para instalar y probar en emulador o dispositivo Android).
 
-- **Este repositorio es solo un proyecto escolar no esta vinculado a ninguna cuenta en particular ni se puede utilizar para robo de informacion**
+---
+*Este repositorio es un proyecto escolar integrador sin fines comerciales ni vinculación a cuentas con datos confidenciales.*

@@ -19,15 +19,14 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Adapter para el Menú Dinámico con controles adaptativos según Rol (Estudiante vs Personal)
+ * Adapter para el Menú Dinámico con controles adaptativos dinámicos según Rol activo
  */
 public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.MenuViewHolder> {
 
     private final Context context;
     private final List<MenuItem> items = new ArrayList<>();
     private final OnItemAddToCartClickListener addToCartClickListener;
-    private OnMenuAdminActionListener adminActionListener;
-    private final User currentUser;
+    private final OnMenuAdminActionListener adminActionListener;
 
     public interface OnItemAddToCartClickListener {
         void onAddToCart(MenuItem item);
@@ -46,7 +45,6 @@ public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.MenuViewHolder
         this.context = context;
         this.addToCartClickListener = addToCartClickListener;
         this.adminActionListener = adminActionListener;
-        this.currentUser = AuthManager.getCurrentUser(context);
     }
 
     public void setItems(List<MenuItem> newItems) {
@@ -123,9 +121,12 @@ public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.MenuViewHolder
                 }
             });
 
-            // Visibilidad adaptativa según Rol
-            if (currentUser != null && currentUser.isPersonal()) {
-                // Personal/Admin: NO ordena productos, SÍ administra el menú
+            // Comprobación dinámica del rol activo en cada enlace de vista
+            User currentUser = AuthManager.getCurrentUser(context);
+            boolean isStaffOrAdmin = currentUser != null && currentUser.isPersonal();
+
+            if (isStaffOrAdmin) {
+                // Personal de Cafetería / Admin: NO ordena productos, SÍ administra el menú
                 binding.btnAgregarCarrito.setVisibility(View.GONE);
                 binding.llAdminActions.setVisibility(View.VISIBLE);
 
@@ -141,7 +142,7 @@ public class MenuAdapter extends RecyclerView.Adapter<MenuAdapter.MenuViewHolder
                     }
                 });
             } else {
-                // Estudiante: SÍ ordena productos, NUNCA administra el menú
+                // Estudiante / Alumno: SÍ ordena productos, NUNCA administra el menú
                 binding.btnAgregarCarrito.setVisibility(View.VISIBLE);
                 binding.llAdminActions.setVisibility(View.GONE);
             }

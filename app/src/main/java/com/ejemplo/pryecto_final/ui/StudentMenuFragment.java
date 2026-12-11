@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Vista de Menú Dinámico con roles estrictamente separados
+ * Vista de Menú Dinámico con doble validación estricta de roles
  */
 public class StudentMenuFragment extends Fragment {
 
@@ -53,8 +53,15 @@ public class StudentMenuFragment extends Fragment {
         setupCategoryFilters();
         loadMenuData();
 
-        // Botón exclusivo para Personal/Admin: Agregar Platillo
+        // Botón exclusivo para Personal/Admin: Agregar Platillo (Con doble validación de seguridad)
         binding.chipAddPlatillo.setOnClickListener(v -> {
+            User activeUser = AuthManager.getCurrentUser(requireContext());
+            if (activeUser == null || !activeUser.isPersonal()) {
+                Toast.makeText(requireContext(), "Acceso denegado: Los alumnos no pueden agregar platillos.", Toast.LENGTH_LONG).show();
+                binding.chipAddPlatillo.setVisibility(View.GONE);
+                return;
+            }
+
             AddEditMenuItemDialog dialog = new AddEditMenuItemDialog(this::loadMenuData);
             dialog.show(getParentFragmentManager(), "AddEditMenuItemDialog");
         });
@@ -70,13 +77,14 @@ public class StudentMenuFragment extends Fragment {
     }
 
     private void setupRolePermissions() {
-        if (currentUser != null && currentUser.isPersonal()) {
-            // El Personal/Admin SÍ puede agregar platillos, pero NO hace compras/carrito
+        boolean isStaffOrAdmin = currentUser != null && currentUser.isPersonal();
+        if (isStaffOrAdmin) {
             binding.chipAddPlatillo.setVisibility(View.VISIBLE);
             binding.cardBarraCarrito.setVisibility(View.GONE);
         } else {
-            // El Alumno NUNCA puede agregar platillos
+            // Estricto: El alumno NUNCA ve el botón de agregar platillos
             binding.chipAddPlatillo.setVisibility(View.GONE);
+            binding.cardBarraCarrito.setVisibility(View.VISIBLE);
         }
     }
 
@@ -84,17 +92,24 @@ public class StudentMenuFragment extends Fragment {
         menuAdapter = new MenuAdapter(
                 requireContext(),
                 item -> {
-                    // Solo el alumno puede agregar al carrito
-                    if (currentUser == null || !currentUser.isPersonal()) {
+                    // Doble validación: Estudiante SÍ ordena, Personal NO
+                    User activeUser = AuthManager.getCurrentUser(requireContext());
+                    if (activeUser != null && activeUser.isPersonal()) {
+                        Toast.makeText(requireContext(), "El personal de cafetería no realiza pedidos.", Toast.LENGTH_SHORT).show();
+                    } else {
                         addItemToCart(item);
                         Toast.makeText(requireContext(), item.getNombre() + " agregado al carrito", Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(requireContext(), "El personal de cafetería no realiza pedidos.", Toast.LENGTH_SHORT).show();
                     }
                 },
                 new MenuAdapter.OnMenuAdminActionListener() {
                     @Override
                     public void onToggleAvailability(MenuItem item) {
+                        User activeUser = AuthManager.getCurrentUser(requireContext());
+                        if (activeUser == null || !activeUser.isPersonal()) {
+                            Toast.makeText(requireContext(), "Acceso denegado.", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
                         FastEatRepository.getInstance().toggleMenuItemAvailability(item.getId(), !item.isDisponible(), new FastEatRepository.OnActionResultListener() {
                             @Override
                             public void onSuccess(String message) {
@@ -111,6 +126,12 @@ public class StudentMenuFragment extends Fragment {
 
                     @Override
                     public void onDeleteItem(MenuItem item) {
+                        User activeUser = AuthManager.getCurrentUser(requireContext());
+                        if (activeUser == null || !activeUser.isPersonal()) {
+                            Toast.makeText(requireContext(), "Acceso denegado.", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
                         FastEatRepository.getInstance().deleteMenuItem(item.getId(), new FastEatRepository.OnActionResultListener() {
                             @Override
                             public void onSuccess(String message) {
